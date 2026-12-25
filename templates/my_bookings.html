@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>My Bookings - TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.bookings-section{
+padding:120px 80px;
+}
+
+.booking-list{
+margin-top:30px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.booking-card{
+background:white;
+border-radius:12px;
+padding:20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.booking-left{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.booking-left img{
+width:110px;
+height:80px;
+border-radius:10px;
+object-fit:cover;
+}
+
+.booking-info h3{
+margin:0;
+margin-bottom:6px;
+}
+
+.booking-meta{
+font-size:14px;
+color:#6b7280;
+display:flex;
+gap:15px;
+}
+
+.booking-actions{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.status{
+padding:5px 12px;
+border-radius:20px;
+font-size:13px;
+font-weight:500;
+}
+
+.confirmed{
+background:#e0f2fe;
+color:#0369a1;
+}
+
+.upcoming{
+background:#fef3c7;
+color:#92400e;
+}
+
+.completed{
+background:#e5e7eb;
+color:#374151;
+}
+
+.view-btn{
+background:#1e3a8a;
+color:white;
+border:none;
+padding:7px 16px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.view-btn:hover{
+background:#162b63;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+<!-- <li><a href="/my_bookings">My Bookings</a></li> -->
+<li><a href="/my_bookings">My Bookings</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/reports">Reports</a></li>
+{% endif %}
+
+<li><a href="/logout" class="login-btn">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="main-content">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container" id="flash-message">
+    {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+setTimeout(function(){
+    let flash = document.getElementById("flash-message");
+    if(flash){
+        flash.style.opacity = "0";
+        setTimeout(()=>flash.remove(),500);
+    }
+},3000);
+</script>
+
+{% endif %}
+{% endwith %}
+
+<section class="bookings-section">
+
+<h1>My Bookings</h1>
+<div class="tabs">
+    <button onclick="showTab('upcoming')">Upcoming ({{ upcoming|length }})</button>
+    <button onclick="showTab('completed')">Completed ({{ completed|length }})</button>
+    <button onclick="showTab('cancelled')">Cancelled ({{ cancelled|length }})</button>
+</div>
+<div class="booking-list">
+
+<!-- UPCOMING -->
+<div id="upcoming" class="tab-content">
+
+{% for booking in upcoming %}
+
+<div class="booking-card">
+    <div class="booking-left">
+        <img src="/static/images/{{ booking.image }}">
+        <div class="booking-info">
+            <h3>{{ booking.title }}</h3>
+            <div class="booking-meta">
+                <span>{{ booking.location }}</span>
+                <span>Travel: {{ booking.travel_date }}</span>
+                <span>{{ booking.people_count }} Travelers</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="booking-actions">
+        <span class="status upcoming">UPCOMING</span>
+
+        <button class="cancel-btn"
+        onclick="openModal('{{ booking.id }}')">Cancel</button>
+
+        <a href="/package/{{ booking.package_id }}?from_booking=1">
+            <button class="view-btn">View</button>
+        </a>
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<!-- COMPLETED -->
+<div id="completed" class="tab-content" style="display:none;">
+
+{% for booking in completed %}
+
+<div class="booking-card">
+    <div class="booking-left">
+        <img src="/static/images/{{ booking.image }}">
+        <div class="booking-info">
+            <h3>{{ booking.title }}</h3>
+            <div class="booking-meta">
+                <span>{{ booking.location }}</span>
+                <span>Travel: {{ booking.travel_date }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="booking-actions">
+        <span class="status completed">COMPLETED</span>
+
+        <a href="/package/{{ booking.package_id }}?from_booking=1">
+            <button class="view-btn">View</button>
+        </a>
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<!-- CANCELLED -->
+ <div id="cancelled" class="tab-content" style="display:none;">
+
+{% for booking in cancelled %}
+
+<div class="booking-card">
+
+    <div class="booking-left">
+
+        <img src="/static/images/{{ booking.image }}">
+
+        <div class="booking-info">
+
+            <h3>{{ booking.title }}</h3>
+
+            <div class="booking-meta">
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ booking.location }}
+                </span>
+
+                <span>
+                    <i class="fa-regular fa-calendar"></i>
+                    Travel: {{ booking.travel_date }}
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-user"></i>
+                    {{ booking.people_count }} Traveler(s)
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Booked: {{ booking.booking_date }}
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-ban"></i>
+                    Cancelled: {{ booking.cancelled_date }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="booking-actions">
+        <span class="status cancelled">CANCELLED</span>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+<!-- <div id="cancelled" class="tab-content" style="display:none;">
+
+{% for booking in cancelled %}
+
+<div class="booking-card">
+    <div class="booking-left">
+        <img src="/static/images/{{ booking.image }}">
+        <div class="booking-info">
+            <h3>{{ booking.title }}</h3>
+            <div class="booking-meta">
+                <span>{{ booking.location }}</span>
+                <span>Cancelled</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="booking-actions">
+        <span class="status cancelled">CANCELLED</span>
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div> -->
+<!-- <div class="booking-list">
+
+{% for booking in bookings %}
+
+
+<div class="booking-card">
+
+<div class="booking-left">
+
+<img src="/static/images/{{ booking.image }}">
+
+<div class="booking-info">
+
+<h3>{{ booking.title }}</h3>
+
+<div class="booking-meta">
+
+<span>
+<i class="fa-solid fa-location-dot"></i>
+{{ booking.location }}
+</span>
+
+<span>
+<i class="fa-regular fa-calendar"></i>
+{{ booking.travel_date }}
+</span>
+
+<span>
+<i class="fa-solid fa-user"></i>
+{{ booking.people_count }} Traveler(s)
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="booking-actions">
+
+
+{% if booking.status == "Confirmed" %}
+<span class="status confirmed">Confirmed</span>
+
+{% elif booking.status == "Upcoming" %}
+<span class="status upcoming">Upcoming</span>
+
+{% else %}
+<span class="status completed">Completed</span>
+
+{% endif %}
+
+<a href="/package/{{ booking.package_id }}?from_booking=1">
+<button class="view-btn">
+View
+</button>
+</a>
+<button class="cancel-btn"
+onclick="openModal('{{ booking.booking_id }}')">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div> -->
+
+</section>
+
+</div>
+<footer>
+
+<p>© 2026 TripNest Travel Booking</p>
+
+</footer>
+<div id="cancelModal" class="modal">
+    <div class="modal-content">
+        <h3>Cancel Booking</h3>
+        <p>Do you really want to cancel this booking?</p>
+
+        <div class="modal-actions">
+            <button class="no-btn" onclick="closeModal()">No</button>
+            <button class="yes-btn" id="confirmCancelBtn">Yes, Cancel</button>
+        </div>
+    </div>
+</div>
+<script>
+let selectedBookingId = null;
+
+function openModal(id){
+    selectedBookingId = id;
+    document.getElementById("cancelModal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("cancelModal").style.display = "none";
+}
+
+document.getElementById("confirmCancelBtn").onclick = function(){
+    window.location.href = "/cancel_booking/" + selectedBookingId;
+}
+</script>
+<script>
+function showTab(tab){
+
+    // hide all
+    document.getElementById('upcoming').style.display='none';
+    document.getElementById('completed').style.display='none';
+    document.getElementById('cancelled').style.display='none';
+
+    // show selected
+    document.getElementById(tab).style.display='block';
+
+    // remove active class
+    document.querySelectorAll('.tabs button').forEach(btn=>{
+        btn.classList.remove('active');
+    });
+
+    // add active to clicked
+    event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

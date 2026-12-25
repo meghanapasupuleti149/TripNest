@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dashboard - TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+<!-- <li><a href="/my_bookings">My Bookings</a></li> -->
+<li><a href="/my_bookings">My Bookings</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/reports">Reports</a></li>
+{% endif %}
+<li><a href="/logout" class="login-btn">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<div class="main-content">
+
+<section class="dashboard">
+
+<h1>Welcome back, {{ session['user_name'] }} 👋</h1>
+
+<p class="dashboard-sub">
+Here's an overview of your travel activity.
+</p>
+
+
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<div class="stat-icon blue">
+<i class="fa-solid fa-box"></i>
+</div>
+
+<h2>{{ total_bookings }}</h2>
+
+<p>Total Bookings</p>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<div class="stat-icon orange">
+<i class="fa-solid fa-calendar"></i>
+</div>
+
+<h2>{{ upcoming_trips }}</h2>
+
+<p>Upcoming Trips</p>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<div class="stat-icon cyan">
+<i class="fa-solid fa-map"></i>
+</div>
+
+<h2>{{ destinations }}</h2>
+
+<p>Destinations Visited</p>
+
+</div>
+
+</div>
+
+
+
+<div class="action-grid">
+
+<div class="action-card" onclick="window.location.href='/packages'">
+<h3>Browse Packages</h3>
+<p>Explore new travel destinations</p>
+<i class="fa-solid fa-arrow-right"></i>
+</div>
+
+<div class="action-card" onclick="window.location.href='/my_bookings'">
+<h3>My Bookings</h3>
+<p>View your booking history</p>
+<i class="fa-solid fa-arrow-right"></i>
+</div>
+
+</div>
+
+
+</section>
+
+</div>
+
+<footer>
+
+<p>© 2026 TripNest Travel Booking</p>
+
+</footer>
+
+</body>
+</html>

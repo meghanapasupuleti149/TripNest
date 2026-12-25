@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Packages - TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+
+
+{% if session.get('user_id') %}
+<li><a href="/dashboard">Dashboard</a></li>
+<!-- <li><a href="/my_bookings">My Bookings</a></li> -->
+<li><a href="/my_bookings">My Bookings</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/reports">Reports</a></li>
+{% endif %}
+<li><a href="/logout" class="login-btn">Logout</a></li>
+{% else %}
+<li><a href="/login" class="login-btn">Login</a></li>
+<li><a href="/register" class="register-btn">Register</a></li>
+{% endif %}
+
+</ul>
+
+</nav>
+
+
+<div class="main-content">
+<section class="packages">
+
+<p class="section-small">OUR COLLECTION</p>
+
+<h2>Travel Packages</h2>
+
+<p class="section-sub">
+Find the perfect getaway from our curated collection.
+</p>
+
+
+<div class="grid">
+
+<!-- {% for package in packages %}
+
+<div class="package-card">
+
+<img src="/static/images/{{ package.image }}">
+
+<div class="package-info">
+
+<h3>{{ package.title }}</h3>
+
+<p>{{ package.description }}</p>
+
+<div class="price">₹{{ package.price }}</div>
+
+<button>View Details</button>
+
+</div>
+
+</div>
+
+{% endfor %} -->
+
+{% for package in packages %}
+
+<div class="package-card">
+
+<div class="package-img">
+
+<img src="/static/images/{{ package.image }}">
+
+<div class="price-badge">
+₹{{ package.price }}
+</div>
+
+</div>
+
+<div class="package-info">
+
+<p class="location">
+<i class="fa-solid fa-location-dot"></i>
+{{ package.location }}
+</p>
+
+<h3>{{ package.title }}</h3>
+
+<p class="description">
+{{ package.description }}
+</p>
+
+<div class="package-meta">
+
+<span>
+<i class="fa-regular fa-clock"></i>
+{{ package.days }} Days
+</span>
+
+<span class="rating">
+⭐ {{ package.rating }}
+</span>
+
+</div>
+<a href="/package/{{ package.id }}">
+<button class="details-btn">
+View Details
+</button>
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>© 2026 TripNest Travel Booking</p>
+
+</footer>
+
+</body>
+</html>

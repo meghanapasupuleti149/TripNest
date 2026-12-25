@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+<!-- <div class="logo">
+<i class="fa-solid fa-plane-departure"></i>
+TripNest
+</div> -->
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/dashboard">Dashboard</a></li>
+<!-- <li><a href="/my_bookings">My Bookings</a></li> -->
+<li><a href="/my_bookings">My Bookings</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/reports">Reports</a></li>
+{% endif %}
+<li><a href="/logout" class="login-btn">Logout</a></li>
+{% else %}
+<li><a href="/login" class="login-btn">Login</a></li>
+<li><a href="/register" class="register-btn">Register</a></li>
+{% endif %}
+
+</ul>
+
+</nav>
+
+
+
+<section class="hero">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container" id="flash-message">
+    {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+setTimeout(function(){
+    let flash = document.getElementById("flash-message");
+    if(flash){
+        flash.style.opacity = "0";
+        setTimeout(()=>flash.remove(),500);
+    }
+},3000);
+</script>
+
+{% endif %}
+{% endwith %}
+<div class="hero-content">
+
+<!-- <h1>Discover the World with TripNest</h1> -->
+ <!-- <h1 id="typing-text"></h1>
+
+<p>Explore amazing destinations and create unforgettable memories</p> -->
+<p class="hero-tag">✦ YOUR JOURNEY STARTS HERE</p>
+<h1>
+Discover the World <br>
+with <span class="highlight">TripNest</span>
+</h1>
+
+<p class="hero-sub">
+Curated travel packages to the world's most breathtaking destinations.
+Book your dream trip today.
+</p>
+
+<!-- <div class="search-bar">
+
+<input type="text" placeholder="Where do you want to go?">
+
+<button>
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+
+</div> -->
+<!-- <form class="search-bar" action="/packages" method="GET">
+
+<input type="text" name="location" placeholder="Where do you want to go?">
+
+<button>
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+
+</form> -->
+<form class="search-bar" action="/packages" method="GET">
+
+<input type="text" name="location" placeholder="Where do you want to go?">
+
+<button type="submit">
+<i class="fa-solid fa-magnifying-glass"></i>
+Search
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+
+<section class="destinations">
+<p class="section-small">EXPLORE</p>
+<h2>Featured Destinations</h2>
+
+<div class="grid">
+
+<div class="destination-card">
+<img src="/static/images/bali.jpg">
+<div class="overlay">
+<h3>Bali</h3>
+<p>Indonesia</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="/static/images/paris.jpg">
+<div class="overlay">
+<h3>Paris</h3>
+<p>France</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="/static/images/maldives.jpg">
+<div class="overlay">
+<h3>Maldives</h3>
+<p>Luxury Island</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="/static/images/switzerland.jpg">
+<div class="overlay">
+<h3>Switzerland</h3>
+<p>Swiss Alps</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- <section class="packages">
+<p class="section-small">TOP PICKS</p>
+<h2>Popular Travel Packages</h2>
+
+<div class="grid">
+
+{% for package in packages %}
+
+<div class="package-card">
+<img src="/static/images/{{ package.image }}">
+
+<div class="package-info">
+
+<h3>{{ package.title }}</h3>
+
+<div class="stars">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+
+<p>{{ package.description }}</p>
+
+<div class="price">₹{{ package.price }}</div>
+
+<a href="/package/{{ package.id }}">
+<button>View Details</button>
+</a>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</section> -->
+<section class="packages">
+
+<p class="section-small">TOP PICKS</p>
+<h2>Popular Travel Packages</h2>
+
+<div class="grid">
+
+{% for package in packages %}
+
+<div class="package-card">
+
+<div class="package-img">
+<img src="/static/images/{{ package.image }}">
+
+<div class="price-badge">
+₹{{ package.price }}
+</div>
+</div>
+
+<div class="package-info">
+
+<p class="location">
+<i class="fa-solid fa-location-dot"></i>
+{{ package.location }}
+</p>
+
+<h3>{{ package.title }}</h3>
+
+<p class="description">
+{{ package.description }}
+</p>
+
+<div class="package-meta">
+
+<span>
+<i class="fa-regular fa-clock"></i>
+{{ package.days }} Days
+</span>
+
+<span class="rating">
+⭐ {{ package.rating }}
+</span>
+
+</div>
+
+<a href="/package/{{ package.id }}">
+<button class="details-btn">
+View Details
+</button>
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+<section class="features">
+<p class="section-small">WHY US</p>
+<h2>Why Choose TripNest</h2>
+
+<div class="features-grid">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h3>Trusted & Secure</h3>
+
+<p>Your payments and bookings are always safe with our secure platform.</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<i class="fa-solid fa-star"></i>
+
+<h3>Best Value</h3>
+
+<p>Enjoy premium travel experiences at the most competitive prices.</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h3>24/7 Support</h3>
+
+<p>Our support team is always available to help you anytime.</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>Expert Guides</h3>
+
+<p>Travel with experienced guides who know the destinations best.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="reviews">
+<p class="section-small">REVIEWS</p>
+<h2>What Our Travelers Say</h2>
+
+<div class="review-grid">
+
+<div class="review">
+
+<div class="stars">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+
+<blockquote>
+TripNest made our honeymoon unforgettable! Everything was perfectly organized and the destinations were breathtaking.
+</blockquote>
+
+<h4>Aisha Khan</h4>
+<span>Delhi, India</span>
+
+</div>
+
+
+
+<div class="review">
+
+<div class="stars">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+
+<blockquote>
+Amazing service and beautiful travel packages. Highly recommend TripNest for anyone planning their next adventure.
+</blockquote>
+
+<h4>Rahul Sharma</h4>
+<span>Mumbai, India</span>
+
+</div>
+
+
+
+<div class="review">
+
+<div class="stars">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star-half"></i>
+</div>
+
+<blockquote>
+Best travel experience ever! The support team was always helpful and the trip was smooth from start to finish.
+</blockquote>
+
+<h4>Arjun Patel</h4>
+<span>Bangalore, India</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- <script>
+const text = "Discover the World with TripNest";
+let i = 0;
+
+function typeEffect(){
+    if(i < text.length){
+        document.getElementById("typing-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+
+typeEffect();
+</script> -->
+<section class="cta">
+
+<h2>Ready for Your Next Adventure?</h2>
+
+<p>
+Browse our curated travel packages and find the perfect getaway.
+Your dream destination is just a click away.
+</p>
+
+<a href="/packages">
+<button class="cta-btn">Explore Packages →</button>
+</a>
+<p class="foot">© 2026 TripNest Travel Booking</p>
+
+</section>
+<!-- <footer>
+
+<p>© 2026 TripNest Travel Booking</p>
+
+</footer> -->
+
+</body>
+</html>

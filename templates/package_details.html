@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>{{ package.title }} - TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+
+{% if session.get('user_id') %}
+
+<li><a href="/dashboard">Dashboard</a></li>
+<!-- <li><a href="/my_bookings">My Bookings</a></li> -->
+<li><a href="/my_bookings">My Bookings</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/reports">Reports</a></li>
+{% endif %}
+<li><a href="/logout" class="login-btn">Logout</a></li>
+
+{% else %}
+
+<li><a href="/login" class="login-btn">Login</a></li>
+<li><a href="/register" class="register-btn">Register</a></li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+<div class="main-content">
+
+<!-- HERO IMAGE -->
+
+<section class="package-hero">
+
+<img src="/static/images/{{ package.image }}">
+
+<div class="package-hero-content">
+
+<p class="location">
+<i class="fa-solid fa-location-dot"></i>
+{{ package.location }}
+</p>
+
+<h1>{{ package.title }}</h1>
+
+<div class="hero-meta">
+<span>{{ package.days }} Days / {{ package.days-1 }} Nights</span>
+<span class="rating">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star-half-stroke"></i>
+{{ package.rating }}
+</span>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- MAIN CONTENT -->
+
+<section class="package-container">
+
+<div class="left-column">
+
+<div class="info-card">
+
+<h2>About This Package</h2>
+
+<p>
+{{ package.description }}
+</p>
+
+</div>
+
+
+<div class="info-card">
+
+<h2>What's Included</h2>
+
+<!-- <ul class="includes">
+
+<li>✔ 5-Star Villa Stay</li>
+<li>✔ Guided Temple Tours</li>
+<li>✔ Spa Treatment</li>
+<li>✔ Airport Transfers</li>
+<li>✔ Daily Breakfast</li>
+
+</ul> -->
+<ul class="includes">
+
+{% for item in package.includes.split(',') %}
+
+<li>✔ {{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+
+
+<div class="right-column">
+
+<div class="booking-card">
+
+<p class="price-label">Price per person</p>
+
+<h2 class="price">₹{{ package.price }}</h2>
+
+<!-- <a href="/book/{{ package.id }}">
+<button class="book-btn">Book Now</button>
+</a> -->
+{% if not from_booking %}
+
+<a href="/book/{{ package.id }}">
+<button class="book-btn">Book Now</button>
+</a>
+
+{% endif %}
+
+<p class="note">
+No payment required to reserve
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>© 2026 TripNest Travel Booking</p>
+
+</footer>
+
+
+</body>
+</html>

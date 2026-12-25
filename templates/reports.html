@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Reports - TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.reports-section{
+padding:120px 80px;
+}
+
+.reports-card{
+background:white;
+border-radius:14px;
+padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+margin:30px auto;
+max-width:850px;
+}
+
+/* 🔥 FIXED TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+/* HEADER */
+th{
+background:#1e3a8a;
+color:white;
+padding:12px;
+font-size:14px;
+text-align:center;
+}
+
+/* BODY */
+td{
+padding:12px;
+border-bottom:1px solid #f1f5f9;
+font-size:14px;
+color:#374151;
+text-align:center;
+}
+
+/* first column left aligned */
+td:first-child, th:first-child{
+text-align:left;
+padding-left:20px;
+}
+
+/* hover */
+tr:hover{
+background:#f9fafb;
+}
+
+/* STATUS BADGES */
+.status{
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
+font-weight:500;
+}
+
+.status.BOOKED{
+background:#e0f2fe;
+color:#0369a1;
+}
+
+.status.CANCELLED{
+background:#fee2e2;
+color:#b91c1c;
+}
+
+.status.COMPLETED{
+background:#e5e7eb;
+color:#374151;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/my_bookings">My Bookings</a></li>
+<li><a href="/reports">Reports</a></li>
+<li><a href="/logout" class="login-btn">Logout</a></li>
+{% else %}
+<li><a href="/login" class="login-btn">Login</a></li>
+<li><a href="/register" class="register-btn">Register</a></li>
+{% endif %}
+
+</ul>
+
+</nav>
+<div class="main-content">
+<section class="reports-section">
+
+<h1>Reports</h1>
+<p style="color:#6b7280; margin-top:5px;">
+Overview of your booking activity
+</p>
+
+<div class="reports-card">
+
+<table>
+
+<thead>
+<tr>
+<th>👤 Username</th>
+<th>📍 Country</th>
+<th>📅 Booked</th>
+<th>✈ Travel</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+{% for r in reports %}
+<tr>
+<td>{{ r.username }}</td>
+<td>{{ r.country }}</td>
+<td>{{ r.booking_date }}</td>
+<td>{{ r.travel_date }}</td>
+<td>
+<span class="status {{ r.status }}">
+{{ r.status }}
+</span>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+</div>
+
+<footer>
+<p>© 2026 TripNest Travel Booking</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Payment - TripNest</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/images/fav_icon.png">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.payment-section{
+padding:140px 20px 80px;
+display:flex;
+justify-content:center;
+}
+
+.payment-container{
+background:white;
+width:420px;
+border-radius:14px;
+box-shadow:0 12px 30px rgba(0,0,0,0.08);
+padding:30px;
+}
+
+.payment-container h1{
+text-align:center;
+margin-bottom:25px;
+font-size:28px;
+}
+
+.payment-method{
+border:2px solid #e5e7eb;
+padding:14px;
+border-radius:10px;
+margin-bottom:12px;
+display:flex;
+align-items:center;
+gap:10px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.payment-method:hover{
+border-color:#f59e0b;
+background:#fffaf2;
+}
+
+.payment-method input{
+accent-color:#f59e0b;
+}
+
+.amount-box{
+background:#f5f7fb;
+padding:18px;
+border-radius:10px;
+margin-top:20px;
+text-align:center;
+}
+
+.amount-box h2{
+margin:5px 0;
+font-size:28px;
+color:#1e3a8a;
+}
+
+.pay-btn{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:none;
+border-radius:8px;
+background:#f59e0b;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.pay-btn:hover{
+background:#d97706;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+<div class="logo-icon">
+<i class="fa-solid fa-plane"></i>
+</div>
+<span>TripNest</span>
+</a>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/packages">Packages</a></li>
+
+{% if session.get('user_id') %}
+
+<li><a href="/dashboard">Dashboard</a></li>
+<!-- <li><a href="/my_bookings">My Bookings</a></li> -->
+<li><a href="/my_bookings">My Bookings</a></li>
+
+{% if session.get('user_id') %}
+<li><a href="/reports">Reports</a></li>
+{% endif %}
+<li><a href="/logout" class="login-btn">Logout</a></li>
+
+{% else %}
+
+<li><a href="/login" class="login-btn">Login</a></li>
+<li><a href="/register" class="register-btn">Register</a></li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+<div class="main-content">
+
+<!-- PAYMENT -->
+
+<section class="payment-section">
+
+<div class="payment-container">
+
+<h1>Payment</h1>
+
+<form method="POST">
+
+<p style="margin-bottom:10px;font-weight:500">
+Select Payment Method
+</p>
+
+<label class="payment-method">
+<input type="radio" name="payment_method" value="Card" required>
+<i class="fa-regular fa-credit-card"></i>
+Credit / Debit Card
+</label>
+
+<label class="payment-method">
+<input type="radio" name="payment_method" value="UPI">
+<i class="fa-solid fa-mobile-screen"></i>
+UPI
+</label>
+
+<label class="payment-method">
+<input type="radio" name="payment_method" value="Net Banking">
+<i class="fa-solid fa-building-columns"></i>
+Net Banking
+</label>
+
+
+<div class="amount-box">
+
+<p>Total Amount</p>
+
+<h2>₹{{ total }}</h2>
+
+<p>{{ booking.people_count }} traveler(s)</p>
+
+</div>
+
+
+<button class="pay-btn">
+Pay Now
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 TripNest Travel Booking</p>
+
+</footer>
+
+</body>
+</html>
